@@ -12,7 +12,7 @@ recruiting: true
 news: true
 selected_papers: true
 
-# Short, editorial descriptions. Full citations come from _bibliography/papers.bib.
+# Each artwork key links a cover in assets/img/research and a technical diagram in _includes/home.
 highlights:
   - title: The Curse of Depth
     venue: NeurIPS 2025
@@ -60,4 +60,4 @@ visiting:
     url: https://www.tuebingen.mpg.de/212585/ellis
 ---
 
-I lead the [LUMI Lab]({{ page.group | relative_url }}) at [Shenzhen University of Advanced Technology]({{ page.university_url }}). We study how to train and run language models with less compute, why some layers matter more than others, and how AI agents learn from experience.
+I lead [LUMI Lab]({{ page.group | relative_url }}), where we study efficient language models and agents that learn from experience.

@@ -26,152 +26,177 @@
     <symbol id="mail" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="m3 5 7 5 7-5"/></symbol>
     <symbol id="scholar" viewBox="0 0 20 20"><path d="m1 7 9-4 9 4-9 4-9-4Zm3 2v5q6 4 12 0V9m2-1v5"/></symbol>
     <symbol id="repo" viewBox="0 0 20 20"><path d="m6 5-5 5 5 5M14 5l5 5-5 5M12 3 8 17"/></symbol>
-    <symbol id="award" viewBox="0 0 20 20"><path d="M5 3h10v4c0 3-2 5.5-5 5.5S5 10 5 7ZM5 5H2c0 3 1 5 4 5m9-5h3c0 3-1 5-4 5m-4 2.5V17m-4 0h8"/></symbol>
+    <symbol id="laurel" viewBox="0 0 16 30">
+      <path fill="currentColor" stroke="none" d="M15 29C4 24 1 13 9 5 3 14 5 22 15 28ZM7.5 8Q8 2 13 1 12 6 7.5 8ZM5.6 11Q1 8 4.1 3q2.1 2.7 1.5 8Zm-.8 6Q.4 15 .7 10q4 1.5 4.1 7ZM7 23q-6.1-1.4-6.2-6 4.3 1 6.2 6Zm5 4.6q-6 1.2-8.6-3.9 5.4.3 8.6 3.9ZM5.6 14.4Q5.4 9 11 8q-1.5 4.8-5.4 6.4Zm1.3 5.7Q5.8 15 10.3 13q-.1 4.9-3.4 7.1Zm3.3 4.2q-2-4 .9-7 1.6 3-.9 7Z"/>
+    </symbol>
   </svg>
   {% assign scholar = 'https://scholar.google.com/citations?user=' | append: site.scholar_userid %}
   <header class="mast frame">
     <a class="wordmark" href="{{ page.group | relative_url }}">
-      <img src="{{ '/assets/img/lumi-fold.svg' | relative_url }}" width="33" height="33" alt="">
-      LUMI <span>Lab</span>
+      <img src="{{ '/assets/img/lumi-fold.svg' | relative_url }}" width="42" height="33" alt="">
+      LUMI Lab
     </a>
     <button class="menu" type="button" hidden aria-expanded="false" aria-controls="navigation">Menu<span></span></button>
     <nav id="navigation" aria-label="Main">
       <a href="#research">Research</a>
       {% if page.selected_papers %}<a href="#selected-publications">Publications</a>{% endif %}
-      <a href="{{ '/service/' | relative_url }}">Activities</a>
-      <a href="{{ '/teaching/' | relative_url }}">Teaching</a>
-      <a href="{{ '/beyond/' | relative_url }}">Beyond the lab</a>
-      {% if page.recruiting %}<a class="join-link" href="#join-us">Join us <svg class="ico" aria-hidden="true"><use href="#forward"/></svg></a>{% endif %}
+      {% if page.news and site.news.size > 0 %}<a href="#news">News</a>{% endif %}
+      <a href="#about">Bio &amp; CV</a>
+      {% if page.recruiting %}<a class="join-link" href="#join-us">Join the lab <svg class="ico" aria-hidden="true"><use href="#forward"/></svg></a>{% endif %}
     </nav>
   </header>
-  <main class="frame" id="main">
+  <main id="main">
     <section class="hero" aria-labelledby="person">
-      <div class="intro">
-        <h1 id="person">{{ fullname }} <span lang="zh-Hans">{{ page.name_cn }}</span></h1>
-        <p class="role">Professor <span>·</span> School of Computer Science and Artificial Intelligence</p>
+      <div class="scene" aria-hidden="true">
+        <img class="landscape" src="{{ '/assets/img/research/landscape.webp' | relative_url }}" width="2200" height="1000" alt="" fetchpriority="high">
+        <svg class="flock" viewBox="0 0 1100 500" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#243c6b">
+            <defs><path id="swift" d="M0 0Q6 -2 11 3 17 -4 24 -3 17 -1 11 6 6 1 0 0Z"/></defs>
+            <use href="#swift" transform="translate(510 122) rotate(-9) scale(.88)"/>
+            <use href="#swift" transform="translate(477 107) rotate(12) scale(.54)"/>
+            <use href="#swift" transform="translate(547 90) rotate(-6) scale(.65)"/>
+            <use href="#swift" transform="translate(572 110) rotate(7) scale(.4)"/>
+            <use href="#swift" transform="translate(502 82) rotate(-8) scale(.33)"/>
+          </g>
+        </svg>
       </div>
-      <img class="portrait" src="{{ page.portrait | relative_url }}" width="750" height="750" alt="{{ fullname }}" fetchpriority="high">
-      <div class="profile">
+      <div class="frame inset">
+        <div class="identity">
+          <img class="portrait" src="{{ page.portrait | relative_url }}" width="750" height="750" alt="{{ fullname }}" fetchpriority="high">
+          <h1 id="person">{{ fullname }} <span lang="zh-Hans">{{ page.name_cn }}</span></h1>
+        </div>
+        <p class="role">Professor at <a href="{{ page.university_url }}">{{ page.affiliation }}</a></p>
         <div class="statement">{{ content }}</div>
-        <p class="distinctions"><svg class="ico" aria-hidden="true"><use href="#award"/></svg><a href="#recognition">CPAL Rising Star <span>2026</span></a><i></i><a href="https://arxiv.org/abs/2211.15335">LoG Best Paper <span>2022</span></a></p>
         <div class="contact">
-          <a href="mailto:{{ site.email }}"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg>{{ site.email }}</a>
-          <a href="{{ scholar }}"><svg class="ico" aria-hidden="true"><use href="#scholar"/></svg>Scholar</a>
+          <a href="mailto:{{ site.email }}" title="{{ site.email }}"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg>Email</a>
+          <a href="{{ scholar }}"><svg class="ico" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
           <a href="https://github.com/{{ site.github_username }}"><svg class="ico" aria-hidden="true"><use href="#repo"/></svg>GitHub</a>
-          <a href="#about">Bio &amp; CV <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="distinctions">
+          <a href="#recognition"><svg class="ico" aria-hidden="true"><use href="#laurel"/></svg>CPAL Rising Star <span>2026</span><svg class="ico" aria-hidden="true"><use href="#laurel"/></svg></a>
+          <a href="https://arxiv.org/abs/2211.15335"><svg class="ico" aria-hidden="true"><use href="#laurel"/></svg>LoG Best Paper <span>2022</span><svg class="ico" aria-hidden="true"><use href="#laurel"/></svg></a>
         </div>
       </div>
     </section>
-    <section class="section study" id="research" aria-labelledby="work-title">
+    <section class="frame study" id="research" aria-labelledby="work-title">
       <div class="section-top">
         <h2 id="work-title">Selected research</h2>
-        <a class="jump" href="{{ scholar }}">Google Scholar <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+        {% if page.selected_papers %}
+        <a class="jump" href="#selected-publications">More papers <svg class="ico" aria-hidden="true"><use href="#forward"/></svg></a>
+        {% endif %}
       </div>
       <div class="features">
         {% for work in page.highlights %}
         <article class="work">
-          <a class="paper-link" href="{{ work.paper }}">
-            <div class="art {{ work.artwork }}" aria-hidden="true">
-              {% case work.artwork %}
-              {% when 'depth' %}{% include home/depth.svg %}
-              {% when 'soar' %}{% include home/soar.svg %}
-              {% when 'owl' %}{% include home/owl.svg %}
-              {% endcase %}
+          <details>
+            <summary>
+              <span class="cover"><img src="{{ '/assets/img/research/' | append: work.artwork | append: '.webp' | relative_url }}" width="960" height="568" alt=""></span>
+              <span class="work-name">{{ work.title | escape }}</span>
+            </summary>
+            <div class="explanation">
+              <p>{{ work.summary | escape }}</p>
+              <div class="art {{ work.artwork }}" aria-hidden="true">
+                {% case work.artwork %}
+                {% when 'depth' %}{% include home/depth.svg %}
+                {% when 'soar' %}{% include home/soar.svg %}
+                {% when 'owl' %}{% include home/owl.svg %}
+                {% endcase %}
+              </div>
             </div>
-            <div class="venue">{{ work.venue }}</div>
-            <h3>{{ work.title | escape }} <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></h3>
-          </a>
-          <p>{{ work.summary | escape }}</p>
+          </details>
           <div class="resources">
-            <a href="{{ work.paper }}" aria-label="{{ work.title }} paper">Paper</a>
-            <a href="{{ work.code }}" aria-label="{{ work.title }} code">Code</a>
+            <span class="venue">{{ work.venue }}</span>
+            <a href="{{ work.paper }}" aria-label="{{ work.title }} paper">Paper <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="{{ work.code }}" aria-label="{{ work.title }} code">Code <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </article>
         {% endfor %}
       </div>
+    </section>
+    <div class="frame index">
       {% if page.selected_papers %}
       <details id="selected-publications">
-        <summary>Selected publications <span>Full citations &amp; code</span></summary>
+        <summary>Selected publications</summary>
         {% include selected_papers.html %}
       </details>
       {% endif %}
-    </section>
-
-    <section class="section rows" id="recognition" aria-labelledby="honours-title">
-      <div>
-        <h2 id="honours-title">Recognition</h2>
+      <details id="recognition">
+        <summary>Recognition</summary>
+        <ul class="honours">
+          {% for entry in page.recognition %}
+          <li><time>{{ entry.year }}</time><div><a href="{{ entry.url }}">{{ entry.name | escape }}</a><p>{{ entry.source | escape }}</p></div></li>
+          {% endfor %}
+        </ul>
         <a class="jump" href="{{ '/service/' | relative_url }}">All activities <svg class="ico" aria-hidden="true"><use href="#forward"/></svg></a>
-      </div>
-      <ul class="honours">
-        {% for entry in page.recognition %}
-        <li><time>{{ entry.year }}</time><div><a href="{{ entry.url }}">{{ entry.name | escape }}</a><p>{{ entry.source | escape }}</p></div></li>
-        {% endfor %}
-      </ul>
-    </section>
+      </details>
 
-    {% if page.recruiting %}
-    <section class="recruit" id="join-us" aria-labelledby="join-title">
-      <div>
-        <h2 id="join-title">Join LUMI Lab</h2>
-        <a class="jump" href="{{ page.group | relative_url }}">Meet the team <svg class="ico" aria-hidden="true"><use href="#forward"/></svg></a>
-      </div>
-      <div>
-        <p>We welcome PhD students, research assistants, postdocs and research assistant professors in Shenzhen. We offer joint PhD supervision with Beihang University and Nanjing University.</p>
-        <p>Email me your CV and a short note about a research question you’d like to explore.</p>
-        <a class="jump" href="mailto:{{ site.email }}?subject=LUMI%20Lab%20enquiry">{{ site.email }} <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </section>
-    {% endif %}
-
-    {% if page.news and site.news.size > 0 %}
-    <section class="section rows" id="news-section" aria-labelledby="news">
-      <h2 id="news">News</h2>
-      <div class="updates">
-        {% assign updates = site.news | sort: 'date' | reverse %}
-        {% for item in updates limit: 4 %}{% include home/update.html %}{% endfor %}
-        {% if updates.size > 4 %}
-        <details>
-          <summary>Earlier news</summary>
-          {% for item in updates offset: 4 %}{% include home/update.html %}{% endfor %}
-        </details>
-        {% endif %}
-      </div>
-    </section>
-    {% endif %}
-
-    <section class="section rows" id="about" aria-labelledby="bio-title">
-      <h2 id="bio-title">Bio &amp; CV</h2>
-      <div class="bio">
-        <p>I’m a professor at <a href="{{ page.university_url }}">{{ page.affiliation }}</a> (<span lang="zh-Hans">深圳理工大学</span>), where I lead the Lightweight &amp; Universal Machine Intelligence Lab. Our work spans efficient foundation models, language model training, self-improving agents and applications in medical imaging and urban computing.</p>
-        <p>Previously, I was an assistant professor at the University of Surrey, a postdoctoral fellow at Eindhoven University of Technology and a research scientist intern at Google in New York.</p>
-        <p>Visiting appointments at {% for visit in page.visiting %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}<a href="{{ visit.url }}">{{ visit.name }}</a>{% endfor %}.</p>
-        <div class="bio-links">
-          <a class="jump" href="{{ '/assets/pdf/LUYIN.pdf' | relative_url }}">Archived CV · Surrey (PDF) <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="jump" href="https://twitter.com/{{ site.twitter_username }}">Twitter <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+      {% if page.news and site.news.size > 0 %}
+      <details id="news">
+        <summary>News</summary>
+        <div class="updates">
+          {% assign updates = site.news | sort: 'date' | reverse %}
+          {% for item in updates limit: 4 %}{% include home/update.html %}{% endfor %}
+          {% if updates.size > 4 %}
+          <details>
+            <summary>Earlier news</summary>
+            {% for item in updates offset: 4 %}{% include home/update.html %}{% endfor %}
+          </details>
+          {% endif %}
         </div>
-      </div>
-    </section>
+      </details>
+      {% endif %}
+
+      <details id="about">
+        <summary>Bio &amp; CV</summary>
+        <div class="bio">
+          <p>I’m a professor in the School of Computer Science and Artificial Intelligence at <a href="{{ page.university_url }}">{{ page.affiliation }}</a> (<span lang="zh-Hans">深圳理工大学</span>), where I lead the Lightweight &amp; Universal Machine Intelligence Lab. Our work spans efficient foundation models, language model training, self-improving agents and applications in medical imaging and urban computing.</p>
+          <p>Previously, I was an assistant professor at the University of Surrey, a postdoctoral fellow at Eindhoven University of Technology and a research scientist intern at Google in New York.</p>
+          <p>Visiting appointments at {% for visit in page.visiting %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}<a href="{{ visit.url }}">{{ visit.name }}</a>{% endfor %}.</p>
+          <div class="bio-links">
+            <a class="jump" href="{{ '/assets/pdf/LUYIN.pdf' | relative_url }}">Archived CV · Surrey (PDF) <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="jump" href="https://twitter.com/{{ site.twitter_username }}">Twitter <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </details>
+    </div>
+    {% if page.recruiting %}
+      <section class="frame recruit" id="join-us" aria-labelledby="join-title">
+        <div>
+          <h2 id="join-title">Join LUMI Lab</h2>
+          <a class="jump" href="{{ page.group | relative_url }}">Meet the team <svg class="ico" aria-hidden="true"><use href="#forward"/></svg></a>
+        </div>
+        <div>
+          <p>We welcome PhD students, research assistants, postdocs and research assistant professors in Shenzhen. We offer joint PhD supervision with Beihang University and Nanjing University.</p>
+          <p>Email me your CV and a short note about a research question you’d like to explore.</p>
+          <a class="jump" href="mailto:{{ site.email }}?subject=LUMI%20Lab%20enquiry">{{ site.email }} <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+    {% endif %}
   </main>
   <footer class="frame">
     <span>© {{ site.time | date: '%Y' }} {{ fullname }}</span>
+    <a href="{{ '/service/' | relative_url }}">Activities</a>
+    <a href="{{ '/teaching/' | relative_url }}">Teaching</a>
+    <a href="{{ '/beyond/' | relative_url }}">Beyond the lab</a>
     <a href="#top">Back to top ↑</a>
   </footer>
   <script>
     (function () {
       const menu = document.querySelector('.menu');
       const nav = document.getElementById('navigation');
-      const papers = document.getElementById('selected-publications');
       function toggle(open) {
         menu.setAttribute('aria-expanded', String(open));
         nav.classList.toggle('expanded', open);
       }
       menu.hidden = false;
-      menu.addEventListener('click', () => toggle(menu.getAttribute('aria-expanded') !== 'true'));
-      nav.addEventListener('click', event => {
-        const link = event.target.closest('a');
-        if (!link) return;
-        if (papers && link.hash === '#selected-publications') papers.open = true;
+      document.addEventListener('click', event => {
+        if (menu.contains(event.target)) {
+          toggle(menu.getAttribute('aria-expanded') !== 'true');
+          return;
+        }
         toggle(false);
+        const link = event.target.closest('a[href^="#"]');
+        if (link) expandTarget(link.hash);
       });
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
@@ -179,12 +204,19 @@
           menu.focus();
         }
       });
-      function expandTarget() {
-        const target = document.getElementById(location.hash.slice(1));
-        if (target && target.closest('details')) target.closest('details').open = true;
+      function expandTarget(hash) {
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+        const panel = target.closest('details');
+        if (panel) panel.open = true;
       }
-      expandTarget();
-      window.addEventListener('hashchange', expandTarget);
+      function followHash() {
+        expandTarget(location.hash);
+        const target = document.getElementById(location.hash.slice(1));
+        if (target && target.closest('details')) target.scrollIntoView({block:'start'});
+      }
+      if (location.hash) followHash();
+      window.addEventListener('hashchange', followHash);
     })();
   </script>
 </body>
