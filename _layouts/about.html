@@ -1,153 +1,191 @@
 ---
-layout: default
 ---
-
-<!-- about.html — home page -->
-<div class="post home">
-
-  <article>
-
-    <!-- ============================ Hero ============================ -->
-    <section class="hero">
-      <div class="hero-text">
-        <h1 class="hero-name">
-          {% if site.title == "blank" -%}
-            {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
-          {%- else -%}
-            {{ site.title }}
-          {%- endif %}
-          {%- if page.hero.name_cn %}<span class="hero-name-cn">{{ page.hero.name_cn }}</span>{% endif %}
-        </h1>
-
-        {% if page.hero.role %}
-        <p class="hero-role">{{ page.hero.role }}</p>
-        {% endif %}
-
-        {% if page.hero.affiliations %}
-        <ul class="hero-affil">
-          {%- for a in page.hero.affiliations %}
-          <li>{{ a }}</li>
-          {%- endfor %}
-        </ul>
-        {% endif %}
-
-        {% if page.hero.flag %}
-        <div class="hero-flag">{{ page.hero.flag }}</div>
-        {% endif %}
-
-        <div class="hero-actions">
-          {%- if site.email %}
-          <a class="hero-mail" href="mailto:{{ site.email | encode_email }}">
-            <i class="fas fa-envelope"></i>{{ site.email }}
-          </a>
-          {%- endif %}
-          {% if page.social %}
-          <div class="hero-icons">
-            {% include social.html %}
-          </div>
-          {% endif %}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign fullname = site.first_name | append: ' ' | append: site.last_name %}
+  <title>{{ fullname }} · {{ page.name_cn }} — LUMI Lab</title>
+  <meta name="author" content="{{ fullname }}">
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="https://luuyin.com/">
+  <meta property="og:title" content="{{ fullname }} · LUMI Lab">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luuyin.com/">
+  <meta property="og:image" content="https://luuyin.com{{ page.portrait }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/lumi-fold.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/lu-home.css' | relative_url }}">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></symbol>
+    <symbol id="forward" viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5"/></symbol>
+    <symbol id="mail" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="m3 5 7 5 7-5"/></symbol>
+    <symbol id="scholar" viewBox="0 0 20 20"><path d="m1 7 9-4 9 4-9 4-9-4Zm3 2v5q6 4 12 0V9m2-1v5"/></symbol>
+    <symbol id="repo" viewBox="0 0 20 20"><path d="m6 5-5 5 5 5M14 5l5 5-5 5M12 3 8 17"/></symbol>
+    <symbol id="award" viewBox="0 0 20 20"><path d="M5 3h10v4c0 3-2 5.5-5 5.5S5 10 5 7ZM5 5H2c0 3 1 5 4 5m9-5h3c0 3-1 5-4 5m-4 2.5V17m-4 0h8"/></symbol>
+  </svg>
+  {% assign scholar = 'https://scholar.google.com/citations?user=' | append: site.scholar_userid %}
+  <header class="mast frame">
+    <a class="wordmark" href="{{ page.group | relative_url }}">
+      <img src="{{ '/assets/img/lumi-fold.svg' | relative_url }}" width="33" height="33" alt="">
+      LUMI <span>Lab</span>
+    </a>
+    <button class="menu" type="button" hidden aria-expanded="false" aria-controls="navigation">Menu<span></span></button>
+    <nav id="navigation" aria-label="Main">
+      <a href="#research">Research</a>
+      {% if page.selected_papers %}<a href="#selected-publications">Publications</a>{% endif %}
+      <a href="{{ '/service/' | relative_url }}">Activities</a>
+      <a href="{{ '/teaching/' | relative_url }}">Teaching</a>
+      <a href="{{ '/beyond/' | relative_url }}">Beyond the lab</a>
+      {% if page.recruiting %}<a class="join-link" href="#join-us">Join us <svg class="ico" aria-hidden="true"><use href="#forward"/></svg></a>{% endif %}
+    </nav>
+  </header>
+  <main class="frame" id="main">
+    <section class="hero" aria-labelledby="person">
+      <div class="intro">
+        <h1 id="person">{{ fullname }} <span lang="zh-Hans">{{ page.name_cn }}</span></h1>
+        <p class="role">Professor <span>·</span> School of Computer Science and Artificial Intelligence</p>
+      </div>
+      <img class="portrait" src="{{ page.portrait | relative_url }}" width="750" height="750" alt="{{ fullname }}" fetchpriority="high">
+      <div class="profile">
+        <div class="statement">{{ content }}</div>
+        <p class="distinctions"><svg class="ico" aria-hidden="true"><use href="#award"/></svg><a href="#recognition">CPAL Rising Star <span>2026</span></a><i></i><a href="https://arxiv.org/abs/2211.15335">LoG Best Paper <span>2022</span></a></p>
+        <div class="contact">
+          <a href="mailto:{{ site.email }}"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg>{{ site.email }}</a>
+          <a href="{{ scholar }}"><svg class="ico" aria-hidden="true"><use href="#scholar"/></svg>Scholar</a>
+          <a href="https://github.com/{{ site.github_username }}"><svg class="ico" aria-hidden="true"><use href="#repo"/></svg>GitHub</a>
+          <a href="#about">Bio &amp; CV <span aria-hidden="true">↓</span></a>
         </div>
-
-        {% if page.hero.emails_alt %}
-        <p class="hero-mail-alt">Also reachable at {{ page.hero.emails_alt }}</p>
-        {% endif %}
       </div>
-
-      {% if page.profile.image %}
-      <div class="hero-figure">
-        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-        {% include figure.html
-           path=profile_image_path
-           class="img-fluid"
-           alt=page.profile.image %}
-        {% if page.profile.address %}
-        <div class="address">{{ page.profile.address }}</div>
-        {% endif %}
+    </section>
+    <section class="section study" id="research" aria-labelledby="work-title">
+      <div class="section-top">
+        <h2 id="work-title">Selected research</h2>
+        <a class="jump" href="{{ scholar }}">Google Scholar <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
+      <div class="features">
+        {% for work in page.highlights %}
+        <article class="work">
+          <a class="paper-link" href="{{ work.paper }}">
+            <div class="art {{ work.artwork }}" aria-hidden="true">
+              {% case work.artwork %}
+              {% when 'depth' %}{% include home/depth.svg %}
+              {% when 'soar' %}{% include home/soar.svg %}
+              {% when 'owl' %}{% include home/owl.svg %}
+              {% endcase %}
+            </div>
+            <div class="venue">{{ work.venue }}</div>
+            <h3>{{ work.title | escape }} <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></h3>
+          </a>
+          <p>{{ work.summary | escape }}</p>
+          <div class="resources">
+            <a href="{{ work.paper }}" aria-label="{{ work.title }} paper">Paper</a>
+            <a href="{{ work.code }}" aria-label="{{ work.title }} code">Code</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% if page.selected_papers %}
+      <details id="selected-publications">
+        <summary>Selected publications <span>Full citations &amp; code</span></summary>
+        {% include selected_papers.html %}
+      </details>
       {% endif %}
     </section>
 
-    <!-- ============================ About ============================ -->
-    <section class="home-section" id="about">
-      <div class="home-section-head">
-        <h2 class="home-section-title">About</h2>
-        {% if page.hero.cv_url %}
-        <span class="home-section-note"><a href="{{ page.hero.cv_url }}">Curriculum vitae &rarr;</a></span>
+    <section class="section rows" id="recognition" aria-labelledby="honours-title">
+      <div>
+        <h2 id="honours-title">Recognition</h2>
+        <a class="jump" href="{{ '/service/' | relative_url }}">All activities <svg class="ico" aria-hidden="true"><use href="#forward"/></svg></a>
+      </div>
+      <ul class="honours">
+        {% for entry in page.recognition %}
+        <li><time>{{ entry.year }}</time><div><a href="{{ entry.url }}">{{ entry.name | escape }}</a><p>{{ entry.source | escape }}</p></div></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {% if page.recruiting %}
+    <section class="recruit" id="join-us" aria-labelledby="join-title">
+      <div>
+        <h2 id="join-title">Join LUMI Lab</h2>
+        <a class="jump" href="{{ page.group | relative_url }}">Meet the team <svg class="ico" aria-hidden="true"><use href="#forward"/></svg></a>
+      </div>
+      <div>
+        <p>We welcome PhD students, research assistants, postdocs and research assistant professors in Shenzhen. We offer joint PhD supervision with Beihang University and Nanjing University.</p>
+        <p>Email me your CV and a short note about a research question you’d like to explore.</p>
+        <a class="jump" href="mailto:{{ site.email }}?subject=LUMI%20Lab%20enquiry">{{ site.email }} <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if page.news and site.news.size > 0 %}
+    <section class="section rows" id="news-section" aria-labelledby="news">
+      <h2 id="news">News</h2>
+      <div class="updates">
+        {% assign updates = site.news | sort: 'date' | reverse %}
+        {% for item in updates limit: 4 %}{% include home/update.html %}{% endfor %}
+        {% if updates.size > 4 %}
+        <details>
+          <summary>Earlier news</summary>
+          {% for item in updates offset: 4 %}{% include home/update.html %}{% endfor %}
+        </details>
         {% endif %}
       </div>
-      <div class="home-bio">
-        {{ content }}
-      </div>
-    </section>
-
-    <!-- ========================== Research =========================== -->
-    {% if page.research %}
-    <section class="home-section" id="research">
-      <div class="home-section-head">
-        <h2 class="home-section-title">Research</h2>
-        <span class="home-section-note"><a href="{{ '/publications/' | relative_url }}">All publications &rarr;</a></span>
-      </div>
-      <div class="research-list">
-        {%- for r in page.research %}
-        <div class="research-item">
-          <div class="research-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div>
-          <div>
-            <h3 class="research-title">{{ r.title }}</h3>
-            <p class="research-text">{{ r.text }}</p>
-            {%- if r.papers %}
-            <div class="research-papers">
-              {%- for p in r.papers %}
-              <a href="{{ p.url }}">{{ p.name }}</a>
-              {%- endfor %}
-            </div>
-            {%- endif %}
-          </div>
-        </div>
-        {%- endfor %}
-      </div>
     </section>
     {% endif %}
 
-    <!-- =========================== Join us =========================== -->
-    {% if page.joinus %}
-    <section class="home-section" id="join-us">
-      <div class="home-section-head">
-        <h2 class="home-section-title">Join us</h2>
-      </div>
-      <div class="joinus">
-        {{ page.joinus | markdownify }}
-      </div>
-    </section>
-    {% endif %}
-
-    <!-- ============================= News ============================ -->
-    {% if page.news %}
-    <section class="home-section" id="news-section">
-      <div class="home-section-head news-header">
-        <h2 class="home-section-title news-title" id="news">News</h2>
-        <div class="news-legend" role="group" aria-label="Legend">
-          <span class="badge-flag" data-conf="publication">Papers</span>
-          <span class="badge-flag" data-conf="activity">Activities</span>
-          <span class="badge-flag" data-conf="grant">Grants</span>
+    <section class="section rows" id="about" aria-labelledby="bio-title">
+      <h2 id="bio-title">Bio &amp; CV</h2>
+      <div class="bio">
+        <p>I’m a professor at <a href="{{ page.university_url }}">{{ page.affiliation }}</a> (<span lang="zh-Hans">深圳理工大学</span>), where I lead the Lightweight &amp; Universal Machine Intelligence Lab. Our work spans efficient foundation models, language model training, self-improving agents and applications in medical imaging and urban computing.</p>
+        <p>Previously, I was an assistant professor at the University of Surrey, a postdoctoral fellow at Eindhoven University of Technology and a research scientist intern at Google in New York.</p>
+        <p>Visiting appointments at {% for visit in page.visiting %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}<a href="{{ visit.url }}">{{ visit.name }}</a>{% endfor %}.</p>
+        <div class="bio-links">
+          <a class="jump" href="{{ '/assets/pdf/LUYIN.pdf' | relative_url }}">Archived CV · Surrey (PDF) <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="jump" href="https://twitter.com/{{ site.twitter_username }}">Twitter <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
-
-      <div class="news-scroll">
-        {% include news.html hide_title=true %}
-      </div>
     </section>
-    {% endif %}
-
-    <!-- ======================== Publications ========================= -->
-    {% if page.selected_papers %}
-    <section class="home-section" id="selected-publications">
-      <div class="home-section-head">
-        <h2 class="home-section-title">Selected publications</h2>
-        <span class="home-section-note"><a href="{{ '/publications/' | relative_url }}">Full list &rarr;</a></span>
-      </div>
-      {% include selected_papers.html %}
-    </section>
-    {% endif %}
-
-  </article>
-</div>
+  </main>
+  <footer class="frame">
+    <span>© {{ site.time | date: '%Y' }} {{ fullname }}</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <script>
+    (function () {
+      const menu = document.querySelector('.menu');
+      const nav = document.getElementById('navigation');
+      const papers = document.getElementById('selected-publications');
+      function toggle(open) {
+        menu.setAttribute('aria-expanded', String(open));
+        nav.classList.toggle('expanded', open);
+      }
+      menu.hidden = false;
+      menu.addEventListener('click', () => toggle(menu.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link) return;
+        if (papers && link.hash === '#selected-publications') papers.open = true;
+        toggle(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          toggle(false);
+          menu.focus();
+        }
+      });
+      function expandTarget() {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target && target.closest('details')) target.closest('details').open = true;
+      }
+      expandTarget();
+      window.addEventListener('hashchange', expandTarget);
+    })();
+  </script>
+</body>
+</html>

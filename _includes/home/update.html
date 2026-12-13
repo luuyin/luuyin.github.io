@@ -1,0 +1,10 @@
+<div class="update">
+  <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%b %Y' }}</time>
+  <div>
+    {% if item.inline %}
+      {{ item.content | remove: '<p>' | remove: '</p>' }}
+    {% else %}
+      <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+    {% endif %}
+  </div>
+</div>
