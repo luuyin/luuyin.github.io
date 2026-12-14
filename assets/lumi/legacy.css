@@ -1,0 +1,29 @@
+/* Lu Yin · luuyin.com. For the pages still rendered by the old theme: the new header and footer, the type and
+   the colours of the new pages. Loaded after assets/css/main.css (see _includes/head.html). */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/lumi/fonts/newsreader-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/lumi/fonts/newsreader-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(/assets/lumi/fonts/newsreader-latin-ext-opsz-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(/assets/lumi/fonts/newsreader-latin-opsz-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/lumi/fonts/dm-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/lumi/fonts/dm-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:300;font-display:swap;src:url(/assets/lumi/fonts/noto-serif-sc-300-1.woff2) format("woff2");unicode-range:U+5C39}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:300;font-display:swap;src:url(/assets/lumi/fonts/noto-serif-sc-300-2.woff2) format("woff2");unicode-range:U+4F18,U+57FA,U+822A,U+9752,U+9879}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:300;font-display:swap;src:url(/assets/lumi/fonts/noto-serif-sc-300-3.woff2) format("woff2");unicode-range:U+4EAC,U+5317,U+5357,U+6D77,U+76EE,U+7A7A,U+8DEF}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:300;font-display:swap;src:url(/assets/lumi/fonts/noto-serif-sc-300-4.woff2) format("woff2");unicode-range:U+5916,U+5927,U+5929,U+5B66,U+5E74,U+79D1,U+7C7B,U+91D1,U+FF08,U+FF09}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/lumi/fonts/noto-serif-sc-500-1.woff2) format("woff2");unicode-range:U+5C39}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/lumi/fonts/noto-serif-sc-500-2.woff2) format("woff2");unicode-range:U+4F18,U+57FA,U+822A,U+9752,U+9879}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/lumi/fonts/noto-serif-sc-500-3.woff2) format("woff2");unicode-range:U+4EAC,U+5317,U+5357,U+6D77,U+76EE,U+7A7A,U+8DEF}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/lumi/fonts/noto-serif-sc-500-4.woff2) format("woff2");unicode-range:U+5916,U+5927,U+5929,U+5B66,U+5E74,U+79D1,U+7C7B,U+91D1,U+FF08,U+FF09}
+:root{--global-bg-color:#FDFDFC;--global-text-color:#18181B;--global-text-color-light:#6A6866;--global-theme-color:#B8501A;--global-hover-color:#B8501A;--global-divider-color:rgba(24,24,27,.14);--global-card-bg-color:#FDFDFC;--global-code-bg-color:rgba(236,139,58,.08)}
+body,body.fixed-top-nav{padding-top:0;padding-bottom:0}
+body{background:#FDFDFC;color:#18181B;font-family:'Newsreader','Noto Serif SC',Georgia,'Songti SC',serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body>.container{max-width:none;width:auto;margin-left:0;margin-right:0;padding:8px max(clamp(20px,5.5vw,80px),calc(50% - 640px)) 96px}
+body>.container>*{max-width:950px}
+h1,h2,h3,h4,h5,h6{font-family:'Newsreader','Noto Serif SC',Georgia,'Songti SC',serif;font-weight:400;letter-spacing:-.01em;color:#18181B}
+.lumi-title{margin:0 0 40px;font-size:clamp(46px,5.6vw,80px);font-weight:300;letter-spacing:-.025em;line-height:1}
+.lumi-head,.lumi-foot{font-family:'Newsreader','Noto Serif SC',Georgia,'Songti SC',serif;color:#18181B}
+.lumi-head a,.lumi-foot a{color:#18181B;text-decoration:none}
+.lumi-head a:hover,.lumi-foot a:hover{color:#B8501A;text-decoration:none}
+.lumi-head nav a[aria-current],.lumi-foot a,.lumi-head nav a[aria-current]:hover,.lumi-foot a:hover{text-decoration:underline;text-decoration-color:#EC8B3A;text-decoration-thickness:2px;text-underline-offset:.22em}
+.lumi-head a:focus-visible,.lumi-foot a:focus-visible{outline:2px solid #EC8B3A;outline-offset:3px}
+.mmv-wrap{display:none}

@@ -1,28 +1,14 @@
-    {% if site.footer_fixed %}
-    <footer class="fixed-bottom">
-      <div class="container mt-0">
-        Welcome
+    <!-- Site footer, as on research/, teams/, teaching/, honours/, join/ and beyond/. -->
+    <footer class="lumi-foot" style="padding: 0 max(clamp(20px, 5.5vw, 80px), calc(50% - 640px)) 48px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-top: 22px; border-top: 1px solid #18181B; font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6A6866">
+        <span>© 2026 Lu Yin · Shenzhen</span>
+        <a href="/" style="padding: 12px 0">Back to home</a>
       </div>
-
-
     </footer>
-    
-      <!-- MapMyVisitors (site-wide) -->
+
+    <!-- MapMyVisitors (site-wide, hidden) -->
     <div class="mmv-wrap">
       <script type="text/javascript" id="mapmyvisitors"
         src="https://mapmyvisitors.com/map.js?d=p9qCYK-rJEcF_FBhZsQbjU7RvhXNquQf7q7s7NNyOiA&cl=ffffff&w=a">
       </script>
     </div>
-    {%- else -%}
-    <footer class="sticky-bottom mt-5">
-      <div class="container">
-        &copy; Copyright {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}. {{ site.footer_text }}
-        {%- if site.impressum_path -%}
-        <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-        {%- endif -%}
-        {%- if site.last_updated -%}
-        Last updated: {{ "now" | date: '%B %d, %Y' }}.
-        {%- endif %}
-      </div>
-    </footer>
-    {%- endif %}
