@@ -7,7 +7,7 @@
 <title>Lu Yin 尹路</title>
 <meta name="description" content="Lu Yin, Professor at Shenzhen University of Advanced Technology and lead of the LUMI Lab: lightweight, universal machine intelligence.">
 <link rel="icon" href="/assets/img/icon_image.png">
-<link rel="stylesheet" href="/assets/lumi/site.css">
+<link rel="stylesheet" href="/assets/lumi/site.css?v=f3c5d621">
 </head>
 <body>
 <!-- Plain HTML with no Jekyll front matter: Jekyll copies this file as it is, so edit the text right here. Styles: /assets/lumi/site.css -->
@@ -36,7 +36,7 @@
 <p style="margin: -10px 0 0; font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #6A6866">Professor · Shenzhen University of Advanced Technology</p>
 <p style="margin: 0; max-width: 15.5em; font-size: clamp(23px, 2.15vw, 31px); line-height: 1.24; letter-spacing: -.008em; text-wrap: balance">Towards lightweight, universal machine intelligence.</p>
 <div style="display: flex; align-items: center; gap: 18px">
-<img src="/assets/lumi/img/avatar-line.png" alt="Line drawing of Lu Yin wearing yellow glasses" style="flex: none; width: 68px; height: 68px; border-radius: 50%; object-fit: cover; background: #FBEBD9">
+<img src="/assets/lumi/img/avatar-line.webp" alt="Line drawing of Lu Yin wearing yellow glasses" style="flex: none; width: 68px; height: 68px; border-radius: 50%; object-fit: cover; background: #FBEBD9">
 <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #4C4B4A">I lead the <a href="/teams/">LUMI Lab</a> at SUAT in Shenzhen and hold visiting positions at the University of Surrey, Eindhoven University of Technology (TU/e) and MPI-ELLIS Tübingen. Before SUAT I was an Assistant Professor at Surrey, a postdoctoral fellow at TU/e, and a research scientist intern at Google in New York.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 0 28px; font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase">
@@ -91,34 +91,37 @@
 
 <p style="margin: 0; padding-bottom: 18px; font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #6A6866">Current research directions</p>
 
-<div style="display: flex; flex-direction: column; padding-top: 30px; border-top: 1px solid rgba(24, 24, 27, .14)">
-<div style="position: relative">
-<img width="1280" height="145" class="art-w" src="/assets/lumi/img/dir-ribbon-d.svg" alt="One continuous line drawing across the four directions: a ribbon of lines swells, narrows to three lean lines, one of which makes a loop, then fans out into three branches." style="display: block; width: 100%; height: auto">
-<img width="348" height="71" class="art-s" src="/assets/lumi/img/dir-ribbon-d-s.svg" alt="One continuous line drawing across the four directions: a ribbon of lines swells, narrows to three lean lines, one of which makes a loop, then fans out into three branches." style="display: none; width: 100%; height: auto">
-<span aria-hidden="true" style="position: absolute; left: 0; top: 91.03%; bottom: -14px; width: clamp(0px, calc((100% - 899px) * 999), 1px); background: #18181B"></span>
-<span aria-hidden="true" style="position: absolute; left: 25%; top: 91.03%; bottom: -14px; width: clamp(0px, calc((100% - 899px) * 999), 1px); background: #18181B"></span>
-<span aria-hidden="true" style="position: absolute; left: 50%; top: 91.03%; bottom: -14px; width: clamp(0px, calc((100% - 899px) * 999), 1px); background: #18181B"></span>
-<span aria-hidden="true" style="position: absolute; left: 75%; top: 91.03%; bottom: -14px; width: clamp(0px, calc((100% - 899px) * 999), 1px); background: #18181B"></span>
+<div class="dirwrap" style="display: flex; flex-direction: column; padding-top: 30px; border-top: 1px solid rgba(24, 24, 27, .14)">
+<div class="dirart" style="position: relative">
+<img width="1280" height="145" loading="lazy" decoding="async" class="art-w" src="/assets/lumi/img/dir-ribbon-d.svg" alt="One continuous line drawing across the four directions: a ribbon of lines swells, narrows to three lean lines, one of which makes a loop, then fans out into three branches." style="display: block; width: 100%; height: auto">
+<span aria-hidden="true" style="position: absolute; left: 0; top: 91.03%; bottom: -14px; width: 1px; background: #18181B"></span>
+<span aria-hidden="true" style="position: absolute; left: 25%; top: 91.03%; bottom: -14px; width: 1px; background: #18181B"></span>
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 91.03%; bottom: -14px; width: 1px; background: #18181B"></span>
+<span aria-hidden="true" style="position: absolute; left: 75%; top: 91.03%; bottom: -14px; width: 1px; background: #18181B"></span>
 <span class="sun" aria-hidden="true" style="position: absolute; left: -10%; top: -10%; width: 10%; height: 10%; pointer-events: none"><span style="position: absolute; right: 0; bottom: 0; width: max(7px, 7.8%); aspect-ratio: 1; border-radius: 50%; background: #EC8B3A; box-shadow: 0 0 0 2px #FDFDFC; transform: translate(50%, 50%)"></span></span>
 </div>
 <div class="dirlist" style="display: flex; flex-wrap: wrap; gap: 28px 0; padding-top: 24px">
-<div class="dir" style="flex: 1 1 max(calc(100% / 4 - 1px), min(calc(100% / 2 - 1px), calc((900px - 100%) * 999)), min(100%, calc((560px - 100%) * 999))); min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding-right: 28px">
-<span style="font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #B8501A">01</span>
+<div class="dir" style="flex: 1 1 calc(100% / 4 - 1px); min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding-right: 28px">
+<span class="rib rib1" aria-hidden="true"></span><span class="vs vs1" aria-hidden="true"></span>
+<span class="num num1" style="font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #B8501A">01</span>
 <h3 style="margin: 0; font-size: clamp(20px, 1.6vw, 23px); font-weight: 400; letter-spacing: -.008em; line-height: 1.22">Scaling and pretraining</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4C4B4A">Architectures, depth and training that make every parameter count.</p>
 </div>
-<div class="dir" style="flex: 1 1 max(calc(100% / 4 - 1px), min(calc(100% / 2 - 1px), calc((900px - 100%) * 999)), min(100%, calc((560px - 100%) * 999))); min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding-right: 28px">
-<span style="font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #B8501A">02</span>
+<div class="dir" style="flex: 1 1 calc(100% / 4 - 1px); min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding-right: 28px">
+<span class="rib rib2" aria-hidden="true"></span><span class="vs vs2" aria-hidden="true"></span>
+<span class="num num2" style="font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #B8501A">02</span>
 <h3 style="margin: 0; font-size: clamp(20px, 1.6vw, 23px); font-weight: 400; letter-spacing: -.008em; line-height: 1.22">Post-training and efficient inference</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4C4B4A">Making pretrained models more capable, safer and cheaper to run.</p>
 </div>
-<div class="dir" style="flex: 1 1 max(calc(100% / 4 - 1px), min(calc(100% / 2 - 1px), calc((900px - 100%) * 999)), min(100%, calc((560px - 100%) * 999))); min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding-right: 28px">
-<span style="font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #B8501A">03</span>
+<div class="dir" style="flex: 1 1 calc(100% / 4 - 1px); min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding-right: 28px">
+<span class="rib rib3" aria-hidden="true"></span><span class="vs vs3" aria-hidden="true"></span>
+<span class="num num3" style="font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #B8501A">03</span>
 <h3 style="margin: 0; font-size: clamp(20px, 1.6vw, 23px); font-weight: 400; letter-spacing: -.008em; line-height: 1.22">Self-evolving agents</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4C4B4A">Agents built on large language models that improve themselves.</p>
 </div>
-<div class="dir" style="flex: 1 1 max(calc(100% / 4 - 1px), min(calc(100% / 2 - 1px), calc((900px - 100%) * 999)), min(100%, calc((560px - 100%) * 999))); min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding-right: 28px">
-<span style="font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #B8501A">04</span>
+<div class="dir" style="flex: 1 1 calc(100% / 4 - 1px); min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding-right: 28px">
+<span class="rib rib4" aria-hidden="true"></span><span class="vs vs4" aria-hidden="true"></span>
+<span class="num num4" style="font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #B8501A">04</span>
 <h3 style="margin: 0; font-size: clamp(20px, 1.6vw, 23px); font-weight: 400; letter-spacing: -.008em; line-height: 1.22">Foundation models for vertical domains</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4C4B4A">Healthcare, medical imaging, urban computing and other applied areas.</p>
 </div>
@@ -304,7 +307,7 @@
 </footer>
 
 </div>
+<script src="/assets/lumi/site.js?v=5f6ec25e"></script>
 <div style="display: none"><script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=p9qCYK-rJEcF_FBhZsQbjU7RvhXNquQf7q7s7NNyOiA&amp;cl=ffffff&amp;w=a"></script></div>
-<script src="/assets/lumi/site.js"></script>
 </body>
 </html>
