@@ -1,0 +1,221 @@
+/* Homepage only. The portrait and all four prints are served by this site. */
+:root {
+  --paper:#fbfaf7;
+  --ink:#112441;
+  --copy:#34435b;
+  --soft:#58667a;
+  --blue:#214b9a;
+  --rule:#dadfe5;
+  --serif:"Times New Roman",Times,serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* {box-sizing:border-box}
+html {scroll-padding-top:25px;-webkit-text-size-adjust:100%}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection {background:#ccdfff;color:#092352}
+h1,h2,p,ul,ol {margin:0;padding:0}
+h1,h2,.work-name,.index>details>summary {font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.04em}
+h2 {font-size:clamp(33px,3vw,44px)}
+a {color:inherit;text-decoration:none;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover {color:var(--blue);text-decoration:underline}
+:focus-visible {outline:2px solid var(--blue);outline-offset:4px}
+.frame {max-width:1160px;width:84%;margin-inline:auto}
+.symbols {position:absolute;overflow:hidden}
+.ico {width:1em;height:1em;display:inline-block;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip {position:absolute;top:-10em;background:var(--paper);left:12px;padding:8px 16px;z-index:5}
+.skip:focus {top:8px}
+.mast,nav,.wordmark,.join-link,.identity,.contact,.distinctions,.distinctions a,.contact a,.section-top,.jump,.resources,.bio-links,footer {display:flex;align-items:center}
+.mast,footer,.section-top {justify-content:space-between}
+.mast {min-height:78px;position:relative;z-index:2;gap:18px}
+.wordmark {font:600 20px/1 var(--sans);letter-spacing:-.05em;white-space:nowrap}
+.wordmark img {margin-right:10px;display:block}
+.wordmark:hover,.join-link:hover {text-decoration:none}
+nav {gap:clamp(23px,2.6vw,38px);font-size:15px;font-weight:500}
+nav a {padding:10px 0}
+.join-link {gap:13px;border:1px solid #72809b;border-radius:28px;padding:7px 18px}
+.section-top .ico {transform:rotate(90deg)}
+.join-link:hover {background:var(--ink);color:white;border-color:var(--ink)}
+.menu {display:none}
+
+/* Keep the bright part of the terrain clear of the biography. */
+.hero {position:relative;isolation:isolate;max-width:1720px;margin:auto;overflow-x:clip}
+.scene {position:absolute;bottom:0;right:0;width:77%;max-width:1220px;z-index:-1;pointer-events:none}
+.landscape,.flock {display:block;width:100%;height:auto}
+.flock {position:absolute;inset:0}
+.inset {padding-block:clamp(32px,3.3vw,50px) clamp(45px,4.4vw,68px)}
+.identity {gap:24px}
+.portrait {width:clamp(90px,7.5vw,110px);height:auto;display:block;border-radius:50%}
+h1 {font-size:clamp(74px,6.65vw,98px);letter-spacing:-.062em;word-spacing:.048em;line-height:1}
+h1 span {display:inline-block;color:var(--ink);font:400 .32em/1.2 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:.065em;vertical-align:.25em}
+.role {font-size:clamp(16px,1.28vw,18px);font-weight:500;text-wrap:balance;line-height:1.45;margin-top:25px;letter-spacing:-.025em}
+.statement {font-size:clamp(17px,1.34vw,19px);letter-spacing:-.012em;color:var(--copy);line-height:1.55;margin-top:7px;max-width:490px;text-wrap:pretty}
+.statement a {color:var(--blue);font-weight:500}
+.contact {flex-wrap:wrap;gap:25px;margin-top:17px;font-size:14px;font-weight:500}
+.contact a {gap:7px;min-height:36px}
+.contact .ico {width:18px;height:18px}
+.distinctions {flex-wrap:wrap;gap:24px;margin-top:23px;color:#775220;font-size:14px;font-weight:500;letter-spacing:-.012em}
+.distinctions a {gap:6px;white-space:nowrap}
+.distinctions a:hover {color:#613d14}
+.distinctions span {font-variant-numeric:tabular-nums;font-weight:400}
+.distinctions .ico {width:15px;height:28px;color:#b08441}
+.distinctions .ico:last-child {transform:scaleX(-1)}
+
+/* Covers double as disclosure controls. Paper and code links stay visible. */
+.study {padding-block:39px 50px}
+.section-top {gap:8px;flex-wrap:wrap;margin-bottom:23px}
+.jump {color:var(--blue);font-size:14px;gap:9px;width:fit-content;font-weight:500}
+.jump .ico,.join-link .ico {width:13px;height:13px}
+.features {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,1.9vw,28px)}
+summary {list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer}
+summary::-webkit-details-marker {display:none}
+summary::after {content:"";display:block;margin-left:auto;width:15px;height:15px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;flex:none}
+details[open]>summary::after {background-size:100% 1.5px,0 0}
+summary:hover {color:var(--blue)}
+.work summary {display:grid;grid-template-columns:1fr 21px;row-gap:18px}
+.cover {display:block;grid-column:1/-1;overflow:hidden;border-radius:9px;background:#deebf9}
+.cover img,.art svg {width:100%;height:auto;display:block}
+.work-name {font-size:clamp(23px,2.1vw,31px);text-wrap:balance}
+.resources {font-size:14px;gap:17px;color:var(--blue);margin-top:6px}
+.resources a {padding:5px 0}
+.resources .ico {height:10px;width:10px;vertical-align:0}
+.venue {color:var(--soft);font:13px/1.4 var(--mono);margin-right:auto}
+.explanation {padding:14px 0 5px}
+.explanation p {font-size:15px;line-height:1.55;color:var(--copy);margin-bottom:14px}
+.art {border-radius:6px;overflow:hidden}
+
+/* Deeper reading and the recruiting invitation. */
+.index>details {border-top:1px solid var(--rule)}
+.index>details:last-child {border-bottom:1px solid var(--rule)}
+.index>details>summary {padding:20px 0;font-size:clamp(25px,2vw,30px);letter-spacing:-.025em}
+.index>details[open] {padding-bottom:25px}
+.index>details>summary::after {height:19px;width:19px}
+.publications>h2,.updates .badge-flag {display:none}
+.bibliography,.honours {list-style:none}
+.bibliography li {padding:18px 0;border-top:1px solid var(--rule)}
+.bibliography .row {display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px}
+.bibliography .title {font-weight:500;font-size:16px;line-height:1.45}
+.bibliography .author {font-size:14px;color:var(--soft);margin-top:5px}
+.bibliography abbr,.index time {font:400 13px/1.45 var(--mono);color:var(--soft);text-decoration:none}
+.bibliography .links a {display:inline-block;font-size:14px;color:var(--blue);margin:6px 16px 0 0;text-decoration:underline}
+.honours li,.update {display:grid;grid-template-columns:95px minmax(0,1fr);gap:18px;align-items:baseline}
+.honours li+li,.update+.update {border-top:1px solid var(--rule);margin-top:15px;padding-top:15px}
+.honours a {font-weight:500}
+.honours p {font-size:14px;color:var(--soft);margin-top:3px}
+.honours+.jump,.recruit .jump {margin-top:16px}
+.bio,.updates,.recruit p {color:var(--copy);overflow-wrap:anywhere}
+.update {font-size:15px;line-height:1.6}
+.updates .tag-oral {color:#79511e;font-weight:500}
+.updates details {margin-top:15px}
+.updates details summary {padding-block:10px;color:var(--blue)}
+.bio {max-width:78ch}
+.bio p a,.updates a {color:var(--blue);text-decoration:underline;text-decoration-color:#9fb0cb}
+.bio p a:hover,.updates a:hover {text-decoration-color:currentColor}
+.bio-links {flex-wrap:wrap;gap:14px 24px;margin-top:18px}
+.recruit {display:grid;grid-template-columns:35% minmax(0,1fr);gap:5%;padding-block:52px}
+.recruit p+p,.bio p+p {margin-top:12px}
+footer {border-top:1px solid var(--rule);padding:23px 0 36px;color:var(--soft);font-size:14px;gap:25px;flex-wrap:wrap}
+footer span {margin-right:auto}
+@media (prefers-reduced-motion:no-preference) {
+  .cover img,.jump .ico,.join-link {transition:transform .55s cubic-bezier(.22,.61,.36,1),background-color .25s,color .25s}
+  .jump:hover .ico {transform:translate(2px,-2px)}
+  .section-top .jump:hover .ico {transform:translateY(2px) rotate(90deg)}
+  .work summary:is(:hover,:focus-visible) img {transform:scale(1.045)}
+  .flock g {animation:glide 4.5s ease-out both}
+  @keyframes glide {from {transform:translate(-58px,23px)} to {transform:translate(0,0)}}
+}
+@media (min-width:1721px) {
+  .scene {mask-image:linear-gradient(90deg,#000 80%,transparent)}
+}
+@media (max-width:1190px) {
+  .frame {width:88%}
+  .scene {width:85%;right:-8%}
+  .role,.statement {max-width:52%}
+  .distinctions {gap:15px;font-size:13px}
+  .resources {gap:13px}
+}
+@media (min-width:761px) and (max-width:990px) {
+  .scene {width:100%;right:-20%}
+  .role,.statement {max-width:54%}
+  .distinctions {font-size:12px;gap:13px}
+  .distinctions a {gap:4px}
+  .distinctions .ico {width:12px;height:24px}
+  .identity {gap:17px}
+  h1 {font-size:66px}
+  .resources {font-size:13px;gap:10px}
+  .venue {font-size:11px}
+  .work-name {font-size:clamp(19px,2.52vw,23px)}
+  .work summary {grid-template-columns:1fr 16px;column-gap:5px}
+  .resources .ico {display:none}
+}
+@media (max-width:850px) {
+  .mast {flex-wrap:wrap;gap:0;min-height:66px}
+  .menu:not([hidden]) {display:flex;align-items:center;min-height:46px;gap:10px;padding:0;background:none;border:0;font:500 15px/1.4 var(--sans);color:var(--ink);cursor:pointer}
+  .menu span {display:block;width:20px;height:8px;border-block:1.5px solid}
+  .menu[aria-expanded=true] span {height:0;border-top:0}
+  nav {display:grid;grid-template-columns:1fr 1fr;gap:0 20px;width:100%;padding-bottom:11px}
+  .menu:not([hidden])+nav:not(.expanded) {display:none}
+  .join-link {border:none;padding:10px 0;gap:8px;border-radius:0;color:var(--blue)}
+  .join-link:hover {color:var(--blue);background:none}
+}
+@media (max-width:760px) {
+  .hero {display:flex;flex-direction:column-reverse}
+  .inset {padding:25px 0 0}
+  .scene {position:relative;width:min(140%,840px);margin:-18px 0 0;right:auto;flex:none;align-self:flex-end}
+  .wordmark {font-size:18px}
+  .wordmark img {width:35px;height:auto;margin-right:8px}
+  .identity {gap:17px}
+  h1 {font-size:clamp(55px,15vw,76px)}
+  h1 span {font-size:.36em}
+  .portrait {width:clamp(70px,19.5vw,92px)}
+  .role,.statement {max-width:485px;font-size:16px;letter-spacing:-.013em}
+  .role {margin-top:20px}
+  .statement {margin-top:8px}
+  .contact {margin-top:11px;gap:19px;font-size:14px}
+  .contact a {gap:5px;min-height:40px}
+  .contact .ico {width:17px;height:17px}
+  .distinctions {font-size:clamp(11px,3.1vw,14px);gap:13px;margin-top:11px}
+  .distinctions a {gap:4px}
+  .distinctions .ico {width:12px;height:24px}
+  .features,.recruit {grid-template-columns:1fr;gap:26px}
+  .work-name {font-size:27px}
+  .work summary {row-gap:13px}
+  .study {padding-block:27px 29px}
+  .section-top {margin-bottom:18px}
+  .section-top h2 {font-size:clamp(28px,7.2vw,34px)}
+  .section-top .jump {font-size:13px;gap:5px}
+  .resources {margin-top:3px;gap:22px}
+  .resources a {padding:9px 0}
+  .bibliography .row {grid-template-columns:1fr;gap:5px}
+  .recruit {padding-block:35px;gap:16px}
+  .recruit .jump {margin-top:9px}
+  .honours li,.update {grid-template-columns:74px minmax(0,1fr);gap:10px}
+  .honours li {grid-template-columns:44px minmax(0,1fr)}
+  .index time {font-size:12px}
+  .bio,.recruit p {font-size:15px}
+  footer {gap:10px 20px}
+  footer span {width:100%}
+}
+@media (max-width:380px) {
+  .distinctions span {display:none}
+  .section-top .jump {font-size:12px}
+  .contact {gap:10px;font-size:13px}
+  .contact .ico {width:15px;height:15px}
+  .work-name {font-size:24px}
+  .update {display:block}
+  .update time {display:block;margin-bottom:4px}
+}
+@media (max-width:355px) {
+  .section-top .jump {display:none}
+  .identity {gap:13px}
+  h1 {font-size:48px}
+}
+@media print {
+  .mast,.menu,.skip,.recruit,footer,.index,.jump,summary:after {display:none}
+  .frame {width:100%}
+  .hero {display:block}
+  .scene {display:none}
+  .inset {padding:0}
+  .features {grid-template-columns:repeat(3,1fr)}
+  .work-name {font-size:18px}
+}

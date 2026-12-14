@@ -31,6 +31,8 @@
     <link rel="shortcut icon" href="/assets/img/icon_image.png"/>
     
     <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- New header, footer, type and colours for the pages still rendered by this theme -->
+    <link rel="stylesheet" href="/assets/lumi/legacy.css">
     <link rel="canonical" href="https://luuyin.github.io/news/2026_Ellis%20copy/">
     
     <!-- Dark Mode -->
@@ -43,53 +45,22 @@
   <body class="fixed-top-nav ">
 
     <!-- Header -->
-    <header>
-
-      <!-- Nav Bar -->
-      <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top">
-        <div class="container">
-          <a class="navbar-brand title font-weight-lighter" href="https://luuyin.github.io/"><span class="font-weight-bold">Lu</span>   Yin</a>
-          <!-- Navbar Toggle -->
-          <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar top-bar"></span>
-            <span class="icon-bar middle-bar"></span>
-            <span class="icon-bar bottom-bar"></span>
-          </button>
-
-          <div class="collapse navbar-collapse text-right" id="navbarNav">
-            <ul class="navbar-nav ml-auto flex-nowrap">
-
-              <!-- About -->
-              <li class="nav-item ">
-                <a class="nav-link" href="/">About</a>
-              </li>
-              
-
-              <!-- Other pages -->
-              <li class="nav-item ">
-                <a class="nav-link" href="/teams/">LUMI Lab</a>
-              </li>
-              <li class="nav-item ">
-                <a class="nav-link" href="/publications/">Publications</a>
-              </li>
-              <li class="nav-item ">
-                <a class="nav-link" href="/service/">Activities</a>
-              </li>
-              <li class="nav-item ">
-                <a class="nav-link" href="/teaching/">Teaching</a>
-              </li>
-              <li class="nav-item ">
-                <a class="nav-link" href="/beyond/">Beyond the Lab</a>
-              </li>
-              <li class="nav-item ">
-                <a class="nav-link" href="/cv/">CV</a>
-              </li>
-            </ul>
-          </div>
-        </div>
+    <!-- Site header. The same bar is written out in index.html and in research/, teams/, teaching/, honours/, join/
+         and beyond/: when a link changes, change it there too. -->
+    <header class="lumi-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 26px max(clamp(20px, 5.5vw, 80px), calc(50% - 640px))">
+      <a href="/" style="display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 500; letter-spacing: -.01em">
+        <span>Lu Yin</span>
+      </a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(18px, 2.1vw, 30px); font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase">
+        <a href="/research/" style="padding: 12px 0">Selected Research</a>
+        <a href="/teams/" style="padding: 12px 0">LUMI Lab</a>
+        <a href="/teaching/" style="padding: 12px 0">Teaching</a>
+        <a href="/honours/" style="padding: 12px 0">Honours &amp; Service</a>
+        <a href="/cv/" style="padding: 12px 0">CV</a>
+        <a href="/join/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #18181B; border-radius: 999px">Join us</a>
       </nav>
     </header>
+
 
     <!-- Content -->
     <div class="container mt-5">
@@ -115,20 +86,20 @@
 
     </div>
 
-    <!-- Footer -->    
-    <footer class="fixed-bottom">
-      <div class="container mt-0">
-        Welcome
+    <!-- Footer -->    <!-- Site footer, as on research/, teams/, teaching/, honours/, join/ and beyond/. -->
+    <footer class="lumi-foot" style="padding: 0 max(clamp(20px, 5.5vw, 80px), calc(50% - 640px)) 48px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-top: 22px; border-top: 1px solid #18181B; font-family: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6A6866">
+        <span>© 2026 Lu Yin · Shenzhen</span>
+        <a href="/" style="padding: 12px 0">Back to home</a>
       </div>
-
-
     </footer>
-    
-      <!-- MapMyVisitors (site-wide) -->
+
+    <!-- MapMyVisitors (site-wide, hidden) -->
     <div class="mmv-wrap">
       <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=p9qCYK-rJEcF_FBhZsQbjU7RvhXNquQf7q7s7NNyOiA&amp;cl=ffffff&amp;w=a">
       </script>
     </div>
+
 
     <!-- JavaScripts -->
     <!-- jQuery -->
